@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b0d" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23070b0d'/%3E%3Cpath d='M5 8h8v5h6V8h8v16h-8v-5h-6v5H5z' fill='%23a85e3e'/%3E%3C/svg%3E" />
+    <meta
+      name="description"
+      content="The Hollow Rows — a first-person rural horror maze built from an authoritative traced map."
+    />
+    <title>The Hollow Rows</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game-canvas" tabindex="0" aria-label="The Hollow Rows first-person game"></canvas>
+
+      <div id="vignette" aria-hidden="true"></div>
+      <div id="film-grain" aria-hidden="true"></div>
+
+      <section id="hud" aria-live="polite">
+        <span class="hud-label">FLAGS</span>
+        <strong id="flag-value">10/10</strong>
+      </section>
+
+      <div id="reticle" aria-hidden="true"><span></span></div>
+
+      <div id="interaction-area" aria-live="polite">
+        <div id="interaction-prompt"></div>
+        <div id="hold-fill" aria-hidden="true"></div>
+      </div>
+
+      <div id="map-state-hint">E — LOWER MAP</div>
+
+      <section id="start-screen" class="modal is-visible" aria-labelledby="game-title">
+        <div class="modal-scrim"></div>
+        <div class="menu-sheet start-sheet">
+          <p class="eyebrow">A FIRST-PERSON RURAL HORROR</p>
+          <h1 id="game-title">THE HOLLOW ROWS</h1>
+          <p class="premise">
+            You wake in the center. The paper remembers the walls, but it does not remember you.
+            Find the one way out.
+          </p>
+          <div class="controls" aria-label="Controls">
+            <div><kbd>W A S D</kbd><span>MOVE</span></div>
+            <div><kbd>MOUSE</kbd><span>LOOK</span></div>
+            <div><kbd>SHIFT</kbd><span>SPRINT</span></div>
+            <div><kbd>C</kbd><span>CROUCH</span></div>
+            <div><kbd>E</kbd><span>RAISE MAP</span></div>
+            <div><kbd>F</kbd><span>PLANT / HOLD TO RETRIEVE</span></div>
+            <div><kbd>ESC</kbd><span>PAUSE</span></div>
+          </div>
+          <p class="warning">No compass. No position marker. Ten flags.</p>
+          <button id="start-button" class="primary-action" type="button" data-action="start">
+            ENTER THE ROWS
+          </button>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="modal" aria-labelledby="pause-title">
+        <div class="modal-scrim"></div>
+        <div class="menu-sheet compact-sheet">
+          <p class="eyebrow">THE MAZE IS STILL MOVING</p>
+          <h2 id="pause-title">PAUSED</h2>
+          <div class="menu-actions">
+            <button class="primary-action" type="button" data-action="resume">RETURN</button>
+            <button type="button" data-action="restart">BEGIN AGAIN</button>
+            <button type="button" data-action="mute" aria-pressed="false">SOUND ON</button>
+            <button type="button" data-action="menu">LEAVE TO MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="victory-screen" class="modal" aria-labelledby="victory-title">
+        <div class="modal-scrim victory-scrim"></div>
+        <div class="menu-sheet victory-sheet">
+          <p class="eyebrow">THE FIELD OPENS AHEAD</p>
+          <h2 id="victory-title">YOU FOUND YOUR WAY OUT</h2>
+          <div class="completion-readout">
+            <div><span>TIME</span><strong id="victory-time">00:00</strong></div>
+            <div><span>FLAGS LEFT BEHIND</span><strong id="victory-flags">0 / 10</strong></div>
+          </div>
+          <div class="menu-actions horizontal-actions">
+            <button class="primary-action" type="button" data-action="restart">RETURN TO THE CENTER</button>
+            <button type="button" data-action="menu">MAIN MENU</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

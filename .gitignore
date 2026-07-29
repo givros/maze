@@ -1,0 +1,13 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+output/
+.playwright-cli/
+__pycache__/
+*.pyc
+artifacts/*
+!artifacts/maze-blueprint.png
+!artifacts/maze-trace-overlay.png
+*.log
+.DS_Store
